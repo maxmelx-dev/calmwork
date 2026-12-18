@@ -1,0 +1,99 @@
+/* Calmwork pages: the app's own colours (Assets.xcassets Theme*), light and dark. */
+:root {
+  --bg: #FFFFFF;
+  --fill: #F0F0F4;
+  --text: #000000;
+  --text2: #636366;
+  --sep: #C6C6C8;
+  --link: #314A82;
+  --hero1: #3F5C9A;
+  --hero2: #314A82;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --fill: #1C1C1E;
+    --text: #FFFFFF;
+    --text2: #98989D;
+    --sep: #38383A;
+    --link: #9DB4E8;
+    --hero1: #2B4257;
+    --hero2: #233648;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Helvetica Neue", Arial, sans-serif;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 6px; }
+
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+
+/* Top bar */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text); font-weight: 600; font-size: 17px; }
+.brand:hover { text-decoration: none; }
+.brand img { width: 32px; height: 32px; }
+.bar nav { display: flex; gap: 20px; }
+.bar nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; }
+.bar nav a[aria-current="page"] { color: var(--text); font-weight: 600; }
+
+/* Top card, as on Today and Spaces */
+.hero {
+  margin-top: 8px;
+  border-radius: 28px;
+  padding: 28px 24px 24px;
+  color: #FFFFFF;
+  background: linear-gradient(160deg, var(--hero1), var(--hero2));
+}
+.hero h1 { margin: 0; font-size: 34px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
+.hero p { margin: 6px 0 0; color: rgba(255, 255, 255, 0.78); font-size: 15px; }
+.hero.home { text-align: center; padding: 36px 24px 32px; }
+.hero.home img { width: 96px; height: 96px; border-radius: 22px; display: block; margin: 0 auto 16px; }
+.hero.home .tagline { color: #FFFFFF; font-size: 22px; font-weight: 600; margin-top: 8px; }
+
+.lead { color: var(--text2); margin: 20px 4px 0; font-size: 15px; }
+
+/* Section title above a card, as in Settings */
+h2 { font-size: 20px; line-height: 1.3; font-weight: 700; margin: 32px 4px 10px; }
+
+/* Solid card with hairline rows */
+.card { background: var(--fill); border-radius: 22px; padding: 2px 20px; }
+.card p, .card li { margin: 0; padding: 14px 0; }
+.card p + p, .card li + li, .card p + ul, .card ul + p { border-top: 0.5px solid var(--sep); }
+.card ul { list-style: none; margin: 0; padding: 0; }
+.card .q { display: block; }
+.muted { color: var(--text2); }
+
+/* Rows that open something, with a chevron */
+.rows a { display: flex; align-items: center; justify-content: space-between; min-height: 52px; color: var(--text); padding: 12px 0; }
+.rows a + a { border-top: 0.5px solid var(--sep); }
+.rows a:hover { text-decoration: none; }
+.rows a::after { content: ""; width: 8px; height: 8px; border-top: 2px solid var(--text2); border-right: 2px solid var(--text2); transform: rotate(45deg); margin-left: 12px; flex: none; opacity: 0.7; }
+.rows .title { display: block; }
+.rows .sub { display: block; color: var(--text2); font-size: 15px; }
+
+/* A few task rows, drawn the way the app draws them */
+.tasks { display: grid; gap: 8px; margin-top: 16px; }
+.task { display: flex; align-items: center; gap: 14px; background: var(--fill); border-radius: 18px; padding: 12px 16px; }
+.ring { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--text2); flex: none; }
+.ring.old { border-width: 3px; border-color: var(--text); }
+.task .title { display: block; }
+.task .age { display: block; color: var(--text2); font-size: 14px; }
+.task .age.old { color: var(--text); font-weight: 600; }
+
+footer { margin: 48px 0 40px; text-align: center; color: var(--text2); font-size: 14px; }
+footer p { margin: 4px 0; }
+
+@media (max-width: 420px) {
+  .hero h1 { font-size: 30px; }
+  .bar nav { gap: 14px; }
+}
